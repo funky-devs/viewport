@@ -1,0 +1,314 @@
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Project Update — Funky Overdrive</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    /* === FUNKY DOC OVERDRIVE THEME v2 === */
+    :root{
+      --bg1:#0b0326;
+      --bg2:#26002a;
+      --neon1:#00ffd6;
+      --neon2:#ff00d6;
+      --accent:#ffd300;
+      --text:#eaf8ff;
+      --muted:rgba(234,248,255,0.75);
+      --glass: rgba(255,255,255,0.04);
+      --glow: 0 0 10px var(--neon1), 0 0 28px var(--neon2);
+    }
+
+    /* Page background: animated retro gradient + subtle scanlines */
+    html,body{height:100%;margin:0;padding:0;font-family:"Courier New",monospace;background:
+      radial-gradient(1200px 600px at 10% 20%, rgba(0,255,214,0.06), transparent),
+      linear-gradient(135deg,var(--bg1),var(--bg2));
+      color:var(--text);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+    }
+    body{padding:2rem;}
+
+/* Glowy container */
+.container{
+  max-width:820px;
+  margin:0 auto;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.04));
+  border:1px solid rgba(255,255,255,0.04);
+  padding:1.6rem;
+  border-radius:14px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.6), var(--glow);
+  position:relative;
+  overflow:hidden;
+}
+
+/* ASCII neon crown */
+.ascii{
+  font-family: "Courier New", monospace;
+  white-space:pre;
+  font-size:12px;
+  line-height:12px;
+  margin:0 0 0.8rem 0;
+  color:var(--neon2);
+  text-shadow: 0 0 8px var(--neon2), 0 0 18px var(--neon1);
+  opacity:0.96;
+  text-align: center;
+  text-shadow:
+    0 0 88px #0fa,
+    0 0 166px #0fa,
+    0 0 222x #0fa,
+    0 0 333px #0fa,
+    0 0 444px #0fa;
+}
+
+/* Scanline overlay */
+.container::before{
+  content:"";
+  position:absolute;left:0;right:0;top:0;bottom:0;
+  background-image:linear-gradient(transparent 92%, rgba(255,255,255,0.01) 100%);
+  pointer-events:none;
+  mix-blend-mode:overlay;
+
+}
+
+/* H1 neon banner */
+h1{
+  margin:0 0 1rem 0;
+  font-size:1.9rem;
+  color:var(--neon1);
+  letter-spacing:0.12em;
+  text-transform:uppercase;
+  display:flex;
+  align-items:center;
+  gap:0.8rem;
+  text-shadow: var(--glow);
+  animation: floatTitle 2.4s ease-in-out infinite alternate;
+}
+@keyframes floatTitle{ from { transform:translateY(0)} to { transform:translateY(-8px)} }
+
+/* Badge + pulse */
+.badge{
+  background:linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+  color:var(--neon2);
+  border:1px solid rgba(255,255,255,0.06);
+  padding:0.2rem 0.6rem;
+  border-radius:999px;
+  font-size:0.78rem;
+  box-shadow:0 0 10px rgba(0,0,0,0.5), 0 0 12px rgba(0,0,0,0.25);
+  text-transform:uppercase;
+  letter-spacing:0.06em;
+  transform-origin:center;
+  animation: pulse 2.2s infinite;
+}
+@keyframes pulse{
+  0%{ transform:scale(1); filter:drop-shadow(0 0 6px rgba(0,255,214,0.18)); }
+  50%{ transform:scale(1.06); filter:drop-shadow(0 0 18px rgba(0,255,214,0.28)); }
+  100%{ transform:scale(1); }
+}
+
+/* Section headers: neon split + dashed underline */
+h2{
+  color:var(--neon2);
+  font-size:1.3rem;
+  margin:1.2rem 0 0.6rem 0;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  display:inline-block;
+  padding-bottom:0.25rem;
+  border-bottom:2px dashed rgba(0,255,214,0.08);
+  text-shadow: 0 0 8px rgba(255,0,214,0.06);
+}
+
+/* Paragraphs and lists: glass cards with hover glow for supported clients */
+.card{
+  background: linear-gradient(135deg, rgba(255,255,255,0.012), rgba(0,0,0,0.02));
+  border-radius:8px;
+  padding:0.8rem;
+  margin-bottom:0.8rem;
+  border:1px solid rgba(255,255,255,0.03);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+}
+p{ margin:0.6rem 0; line-height:1.65; color:var(--muted); }
+
+/* Funky list bullets */
+ul{ margin:0.6rem 0 1rem 1.4rem; padding:0; color:var(--muted); }
+li{
+  margin-bottom:0.55rem;
+  position:relative;
+  padding-left:1.1rem;
+}
+li::before{
+  content:"●";
+  position:absolute; left:0; top:0; color:var(--neon1);
+  transform:scale(0.95);
+  text-shadow: 0 0 10px var(--neon1);
+}
+
+/* Code tags: neon inline */
+code{
+  background: rgba(0,0,0,0.28);
+  padding:4px 7px;
+  border-radius:6px;
+  color:var(--neon1);
+  border:1px solid rgba(0,255,214,0.07);
+  font-family:monospace;
+  font-size:0.95em;
+}
+
+/* Screenshots framed like holo displays */
+img.screenshot{
+  display:block;
+  margin:1rem auto;
+  max-width:84%;
+  border-radius:8px;
+  border:2px solid rgba(255,255,255,0.06);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6), var(--glow);
+}
+
+/* Disco strip footer */
+.disco{
+  height:8px;
+  margin:1.2rem 0 0.6rem 0;
+  border-radius:6px;
+  background: linear-gradient(90deg, #ff00cc, #ff7a00, #ffd300, #00ffcc, #3333ff);
+  background-size: 200% 100%;
+  animation: discoAnim 6s linear infinite;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+}
+@keyframes discoAnim{ 0%{ background-position:0% } 100%{ background-position:200% } }
+
+/* Glitch subtitle for small emphasis */
+.glitch{
+  position:relative;
+  color:var(--accent);
+  text-shadow: 0 0 8px rgba(255,211,0,0.14);
+}
+.glitch::after, .glitch::before{
+  content:attr(data-text);
+  position:absolute; left:0; top:0;
+  clip-path: inset(0 0 66% 0);
+  opacity:0.6;
+}
+.glitch::before{ color:var(--neon1); transform:translate(2px,-1px) skewX(-6deg); mix-blend-mode:screen; }
+.glitch::after{ color:var(--neon2); transform:translate(-2px,1px) skewX(6deg); mix-blend-mode:screen; }
+
+/* Fancy "Deploy The Funk" button (NO JS) - uses mailto or link */
+.funky-btn{
+  display:inline-block;
+  text-decoration:none;
+  background: linear-gradient(135deg,var(--neon1),var(--neon2));
+  color:#071018;
+  padding:0.85rem 1.2rem;
+  border-radius:12px;
+  font-weight:700;
+  letter-spacing:0.06em;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6), 0 0 32px rgba(0,255,214,0.06);
+  border:1px solid rgba(255,255,255,0.04);
+  transition:transform 180ms ease;
+}
+.funky-btn:hover{ transform:translateY(-6px) rotate(-1deg); }
+
+/* CSS-only marquee for subheadline */
+.marquee{
+  overflow:hidden;
+  white-space:nowrap;
+  display:block;
+  margin:0.6rem 0 1rem 0;
+  color:var(--muted);
+}
+.marquee span{
+  display:inline-block;
+  padding-left:100%;
+  animation: marquee 12s linear infinite;
+}
+@keyframes marquee{ 0%{ transform:translateX(0) } 100%{ transform:translateX(-100%) } }
+
+/* Small responsive tweaks */
+@media (max-width:480px){
+  .container{ padding:1rem; border-radius:8px; }
+  h1{ font-size:1.4rem; }
+  h2{ font-size:1.05rem; }
+  pre.ascii{ font-size:10px; line-height:11px; }
+}
+  </style>
+</head>
+<body>
+  <div class="container" role="article" aria-label="Project Update — Encapsulation Funk">
+
+    <h1>
+      <span>⚡ PROJECT UPDATE — FUNKVERSE ARCHITECTURE ⚡</span>
+      <span class="badge">STRUCTURE LEVEL: MAX FUNK</span>
+    </h1>
+
+    <div class="marquee" aria-hidden="true">
+      <pre class="ascii">
+                        /\
+  ___                  /  \                  ___
+ /   \     __         /    \         __     /
+/     \   /  \   _   / <()> \   _   /  \   /
+       \_/    \_/ \_/________\_/ \_/    \_/
+ __________________/__I___I___\________________
+                  /_I___I___I__\
+                 /I___I___I___I_\
+                /___I___I___I___I\
+               /__I___I___I___I___\ 
+              /_I___I___I___I___I__\
+             /I___I___I___I___I___I_\ FUNKVERSE PYRAMID
+            /___I___I___I___I___I___I\
+           /__I___I___I___I___I___I___\
+          /_I___I___I___I___I___I___I__\
+     </pre>
+ neon • modular • retro-futuristic • stack the funk • encapsulate • deploy </div>
+
+    <!-- ===================== -->
+    <h2>1. Pylon (Foundation Builder)</h2>
+    <div class="card">
+      <p><em>"You must construct additional Pylons!"</em> 🏗️  
+      Pylon is the dev-ops backbone: a lightweight utility that spawns and manages robust Python + CUDA environments. Think LEGO meets Daft Punk infrastructure.</p>
+
+      <ul>
+        <li>Python 3.9–3.13, PyTorch 2.8.0+cu129, Poetry included.</li>
+        <li>Bootstrap via a single <code>.py</code> script — future-proof quick-start magic.</li>
+        <li>Deploys apps in isolated envs: venv or Docker. Linux native; WSL/Docker on Windows.</li>
+        <li>App templates hosted on GitHub (e.g. Stemforge, ComfyUI, custom stacks).</li>
+        <li>Planned: CI/CD pipelines and distro channel.</li>
+      </ul>
+    </div>
+
+    <!-- ===================== -->
+    <h2>2. Stemforge (The Mothership)</h2>
+    <div class="card">
+      <p>Pylon constructs the launchpad — Stemforge is the ship.  
+      A plugin-driven, modular mothership designed for stability and extensibility. 🚀</p>
+
+      <ul>
+        <li>React Frontend + FastAPI Backend with event-bus core.</li>
+        <li>Accepts plugins (hashcode or GitHub), each with its own sub-page.</li>
+        <li>CLI and API integration for structured workflows.</li>
+        <li>Linux self-hosting ready; Windows/WSL + Docker support planned.</li>
+        <li>Current focus: architecture + stability (features second).</li>
+      </ul>
+
+      <p><strong>Current Plugins:</strong></p>
+      <ul>
+        <li><strong>Playlist Downloader:</strong> Grab playlists from YT/Spotify/SoundCloud → structured dirs.</li>
+        <li><strong>Audio Separator:</strong> Hugging Face models split stems (vocals, bass, drums, other).</li>
+      </ul>
+    </div>
+
+    <!-- ===================== -->
+    <h2>3. funky_docs (Crew of the Funky Mothership)</h2>
+    <div class="card">
+      <p>The inhabitants of Stemforge: bots with personality, documentation superpowers, and serious style. ✨  
+      What started as auto-docs has evolved into a full-blown bot framework with JSON-driven personas.</p>
+
+      <ul>
+        <li>LLM-driven documentation generation → toward doc-driven-development.</li>
+        <li>System_prompt + json_schema define each funky resident.</li>
+        <li>Supports OpenAI, Gemini, LM Studio. Planned: Ollama, Claude, more.</li>
+        <li>CLI available; frontend minimal + modular. Will ship as a Stemforge plugin.</li>
+        <li>Community can spawn new personas by editing JSON objects.</li>
+      </ul>
+    </div>
+
+    <div class="disco" aria-hidden="true"></div>
+  </div>
+</body>
+
+</html>
